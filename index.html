@@ -6,94 +6,104 @@
 <!-- Prayer calculation: adhan-js (MIT licence), https://github.com/batoulapps/adhan-js -->
 <title>Home dashboard</title>
 <style>
-:root{--bg:#0e1218;--card:rgba(10,14,22,.58);--line:rgba(255,255,255,.12);--tx:#eef2f7;--mu:#8f9bad;--ac:#2fb98f;--ac2:#0f6e56;--ac3:#bff0df;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+:root{--bg:#0e1218;--card:rgba(10,14,22,.58);--line:rgba(255,255,255,.12);--tx:#eef2f7;--mu:#a6b1c1;--ac:#2fb98f;--ac2:#0f6e56;--ac3:#bff0df;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
 html{background:#0b0f16;height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;min-height:100%;background:linear-gradient(160deg,#0b0f16,#131c2b);color:var(--tx);font-family:-apple-system,"Helvetica Neue",Arial,sans-serif}
-.w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;padding:20px;max-width:1200px;margin:0 auto;transition:opacity .5s}
+body{margin:0;min-height:100%;background:linear-gradient(160deg,#0b0f16,#131c2b);color:var(--tx);font-family:-apple-system,"Helvetica Neue",Arial,sans-serif;position:relative}
+.w{display:grid;padding:12px;box-sizing:border-box;transition:opacity .5s}
+.w>*{margin:8px;min-width:0;min-height:0}
 body.dim .w{opacity:.45}
-.col{display:flex;flex-direction:column;gap:16px;min-width:0}
-.c{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:16px 18px}
-.l{font-size:13px;color:var(--mu);margin:0 0 8px}
-#clk{font-size:clamp(64px,13vw,140px);font-weight:500;line-height:1;letter-spacing:-2px}
+.c{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:14px 16px;overflow:hidden}
+.l{font-size:14px;color:var(--mu);margin:0 0 6px}
+#sp{grid-area:sp}#an{grid-area:an}#ck{grid-area:ck;position:relative}#wc{grid-area:wc}#pr{grid-area:pr}#td{grid-area:td}#wk{grid-area:wk}#bd{grid-area:bd}#sh0{grid-area:sh0}#rm{grid-area:rm}#ft{grid-area:ft}
+#clk{font-size:104px;font-weight:500;line-height:1;letter-spacing:-2px}
 #dt{font-size:20px;color:var(--mu);margin-top:6px}
 #hj{font-size:20px;color:var(--ac3);margin-top:2px}
-.nb{background:var(--ac2);border-radius:14px;padding:12px 16px;margin:12px 0 10px}
-.nb .l{color:#9fe1cb;margin:0 0 4px}
-.nr{display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap}
-.row3{grid-column:1/-1;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-#nn{font-size:30px;font-weight:500;color:#e1f5ee}
-#nc{font-size:18px;color:var(--ac3);margin-top:4px}
-.r{display:grid;grid-template-columns:1fr auto auto;gap:14px;font-size:20px;padding:9px 8px;border-radius:10px;color:#c9d2de}
+.nb{background:var(--ac2);border-radius:14px;padding:10px 14px;margin:8px 0}
+.nb .l{color:#b5ecd9;margin:0 0 2px}
+.nr{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+#nn{font-size:28px;font-weight:600;color:#fff}#nc{font-size:17px;color:var(--ac3)}
+.r{display:grid;grid-template-columns:1fr auto auto;gap:14px;font-size:21px;padding:7px 8px;border-radius:10px;color:#d3dbe6}
 .r span:nth-child(2),.r span:nth-child(3){min-width:62px;text-align:right}
-.r.h{font-size:12px;color:var(--mu);padding:0 8px 4px}
-.r.n{background:var(--ac2);color:#fff}
-.r.p{opacity:.45}
-.r.s{font-size:16px;color:var(--mu)}
-.row2{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:16px}
-.i{display:flex;justify-content:space-between;font-size:18px;padding:7px 0;border-bottom:1px solid var(--line);color:#d6dde8}
-.i:last-child{border:0}
-.i.d{text-decoration:line-through;color:var(--mu)}
-.ev{display:flex;gap:14px;align-items:baseline;font-size:22px;padding:11px 14px;border-radius:12px;margin:6px 0;background:var(--ac2);color:#fff;border-left:8px solid var(--ac3)}
-.ev b{min-width:76px;font-weight:500;color:var(--ac3)}
-.ev.bd{background:#6b4a14;border-left-color:#f2c45a}.ev.bd b{color:#f9dc9a}
-.gh{font-size:14px;color:var(--mu);margin:12px 0 2px}
-.wv{display:flex;gap:12px;font-size:18px;padding:4px 0;color:#d6dde8}.wv b{min-width:70px;color:var(--mu);font-weight:500}
-.e{color:var(--mu);font-size:15px}
+.r.h{font-size:13px;color:var(--mu);padding:0 8px 2px}
+.r.n{background:var(--ac2);color:#fff}.r.p{opacity:.5}.r.s{font-size:17px;color:var(--mu)}
+.i{display:flex;justify-content:space-between;gap:8px;font-size:18px;padding:6px 0;border-bottom:1px solid var(--line);color:#dfe6f0}
+.i:last-child{border:0}.i.d{text-decoration:line-through;color:var(--mu)}
+.e{color:var(--mu);font-size:16px}
 .top{display:flex;justify-content:space-between;align-items:center}
 button{background:transparent;color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:8px 14px;font-size:15px}
-select,input{background:#0e1218;color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:16px;max-width:100%;box-sizing:border-box}
-#ed{display:none;grid-column:1/-1}
-#ed.o{display:block}
+select,input,textarea{background:#0e1218;color:var(--tx);border:1px solid var(--line);border-radius:10px;padding:9px 10px;font-size:16px;max-width:100%;box-sizing:border-box;font-family:inherit}
 .f{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px;align-items:center}
 .note{font-size:13px;color:var(--mu);margin:6px 0 0}
+#ed{display:none}#ed.o{display:block}
+.ev{display:flex;gap:14px;align-items:baseline;font-size:21px;padding:9px 12px;border-radius:12px;margin:5px 0;background:var(--ac2);color:#fff;border-left:8px solid var(--ac3)}
+.ev b{min-width:70px;font-weight:500;color:var(--ac3)}
+.ev.bd{background:#6b4a14;border-left-color:#f2c45a}.ev.bd b{color:#f9dc9a}.ev.ek{background:#0f6e56;border-left-color:#f2c45a}
+.gh{font-size:14px;color:var(--mu);margin:8px 0 1px}
+.wv{display:flex;gap:12px;font-size:18px;padding:3px 0;color:#dfe6f0}.wv b{min-width:64px;color:var(--mu);font-weight:500}
+.more{font-size:14px;color:var(--mu);margin-top:4px}
+.qt{font-size:21px;line-height:1.35;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.sp{text-align:center;font-size:40px;font-weight:600;padding:12px 16px;border-radius:18px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3)}
+.sp small{display:block;font-size:20px;font-weight:400;margin-top:2px;opacity:.9}
+.an{display:flex;flex-direction:column;gap:8px}
+.am{display:flex;justify-content:space-between;gap:14px;align-items:center;font-size:24px;font-weight:600;padding:7px 16px;border-radius:14px;background:rgba(122,215,240,.2);border-left:8px solid #7ad7f0;color:#fff}
+.am.im{background:rgba(242,196,90,.28);border-left-color:#f2c45a}
+.am.fr{background:rgba(47,185,143,.28);border-left-color:#2fb98f}
+.am.rm2{background:rgba(140,110,220,.3);border-left-color:#b9a2ff}
+.am small{font-size:15px;font-weight:400;color:#e1e8f2;text-align:right}
+#wh{display:flex;flex-direction:column;gap:6px;margin-top:8px}
+.hc{display:flex;align-items:center;gap:12px;font-size:21px;font-weight:600;color:#fff;padding:8px 14px;border-radius:12px}
+.hc span{font-size:1.4em;line-height:1}
+.hc.rain{background:#1e6fd9;animation:pu 2.4s ease-in-out infinite}
+.hc.cold{background:#5b46c9}.hc.cool{background:#2a7f9e}.hc.mild{background:#2f8f6b}.hc.warm{background:#c97d14}.hc.hot{background:#c93d1e}
+.hc.ice{background:#1b8ea6}.hc.wind{background:#566277}.hc.uv{background:#a87d0c}.hc.storm{background:#a32d2d}
+@keyframes pu{50%{transform:scale(1.025)}}
+.wr{border-color:#4aa3ff!important;box-shadow:0 0 0 2px rgba(74,163,255,.45)}
+.ft{display:flex;align-items:center;gap:14px}
+.qr{background:#fff;padding:5px;border-radius:8px;width:64px;flex:none;line-height:0}
+.qr svg{width:100%;height:auto;display:block}
+.ftm{font-size:14px;color:var(--tx)}.fts{font-size:12px;color:var(--mu);margin-top:2px}
 body.th-dawn{background:linear-gradient(160deg,#1c2347,#4a3860 55%,#85505f)}
 body.th-day{background:linear-gradient(160deg,#103550,#1d6586)}
 body.th-gold{background:linear-gradient(160deg,#35260f,#7a5320)}
 body.th-dusk{background:linear-gradient(160deg,#1d1840,#512a58)}
 body.th-bday{background:linear-gradient(150deg,#4a1d5a,#a63d6e 60%,#d9833f)}
 body.th-eid{background:linear-gradient(150deg,#06352b,#0f6e56 60%,#8a6a16)}
-.sp{grid-column:1/-1;text-align:center;font-size:clamp(26px,5vw,46px);font-weight:600;padding:18px 16px;border-radius:18px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3)}
-.sp small{display:block;font-size:clamp(16px,2.4vw,22px);font-weight:400;margin-top:4px;opacity:.9}
-.an{grid-column:1/-1;display:flex;flex-direction:column;gap:8px}
-.am{display:flex;justify-content:space-between;gap:14px;align-items:center;font-size:clamp(20px,3vw,28px);font-weight:500;padding:14px 18px;border-radius:14px;background:rgba(122,215,240,.16);border-left:8px solid #7ad7f0;color:#fff}
-.am.im{background:rgba(242,196,90,.24);border-left-color:#f2c45a}
-.am small{font-size:13px;font-weight:400;color:#cfd8e6;white-space:nowrap}
-#wh{display:flex;flex-direction:column;gap:8px;margin-top:12px}
-.hc{display:flex;align-items:center;gap:12px;font-size:clamp(20px,3vw,26px);font-weight:600;color:#fff;padding:12px 16px;border-radius:14px}
-.hc span{font-size:1.5em;line-height:1}
-.hc.rain{background:#1e6fd9;animation:pu 2.4s ease-in-out infinite}
-.hc.cold{background:#5b46c9}.hc.cool{background:#2a7f9e}.hc.mild{background:#2f8f6b}.hc.warm{background:#c97d14}.hc.hot{background:#c93d1e}
-.hc.ice{background:#1b8ea6}.hc.wind{background:#566277}.hc.uv{background:#a87d0c}.hc.storm{background:#a32d2d}
-@keyframes pu{50%{transform:scale(1.025)}}
-.wr{border-color:#4aa3ff!important;box-shadow:0 0 0 2px rgba(74,163,255,.45)}
-@media (prefers-reduced-motion:reduce){.hc.rain{animation:none}}
-.ft{grid-column:1/-1;display:flex;align-items:center;gap:16px;padding:6px 4px 2px}
-.qr{background:#fff;padding:8px;border-radius:10px;width:104px;flex:none;line-height:0}
-.qr svg{width:100%;height:auto;display:block}
-.ftm{font-size:15px;color:var(--tx)}.fts{font-size:12px;color:var(--mu);margin-top:3px}
-.ev.ek{background:#0f6e56;border-left-color:#f2c45a}
 #cf{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;overflow:hidden;z-index:5}
 #cf i{position:absolute;top:-30px;font-style:normal;animation:fall linear infinite}
 @keyframes fall{to{transform:translateY(115vh) rotate(540deg)}}
-@media (prefers-reduced-motion:reduce){#cf{display:none}}
-@media (max-width:1000px){.row3{grid-template-columns:1fr 1fr}}
-@media (max-width:760px){.w,.row2,.row3{grid-template-columns:1fr}}
+@media (prefers-reduced-motion:reduce){#cf{display:none}.hc.rain{animation:none}}
+/* fit-to-screen mode (tablets and larger) */
+html.fit,html.fit body{height:100%;overflow:hidden}
+html.fit .w{position:absolute;left:50%;top:50%;width:var(--W);height:var(--H);transform:translate(-50%,-50%) scale(var(--s));transform-origin:center center}
+html.land .w{grid-template-columns:1.1fr 1fr 1fr;grid-template-rows:auto auto auto 1fr 140px auto;grid-template-areas:"sp sp sp" "an an an" "ck pr td" "wc pr wk" "bd sh0 rm" "ft ft ft"}
+html.port .w{grid-template-columns:1fr 1fr;grid-template-rows:auto auto auto 1fr auto 175px 140px auto;grid-template-areas:"sp sp" "an an" "ck ck" "wc pr" "td pr" "wk sh0" "bd rm" "ft ft"}
+html.port #clk{font-size:125px}
+html.fit #ed{position:absolute;left:0;top:0;right:0;bottom:0;margin:12px;z-index:20;overflow:auto;background:#0f1520}
+html.fit .w[data-b="2"] #wh .hc:nth-child(n+3){display:none}
+html.fit #sh .i,html.fit #ev .i{padding:3px 0;font-size:17px}
+html.fit .ev{padding:7px 12px;margin:4px 0}
+/* phones and small screens: normal scrolling page */
+html.flow .w{grid-template-columns:1fr;grid-template-areas:"sp" "an" "ck" "wc" "pr" "td" "wk" "bd" "sh0" "rm" "ft"}
+html.flow #clk{font-size:76px}html.flow .sp{font-size:26px}html.flow .am{font-size:20px}html.flow .hc{font-size:19px}
 </style></head><body>
 <div id="cf"></div>
-<div class="w">
+<div class="w" data-b="0">
 <div id="sp" class="sp" style="display:none"></div>
 <div id="an" class="an" style="display:none"></div>
-<div class="col">
- <div class="c" style="position:relative"><button id="eb2" style="position:absolute;top:12px;right:12px">Edit</button><div id="clk">--:--</div><div id="dt"></div><div id="hj"></div></div>
- <div class="c"><p class="l">Weather, Milton Keynes</p><div id="wx" class="e">Loading…</div></div>
- <div class="c"><p class="l">Today</p><div id="tdv"></div></div>
-</div>
-<div class="c"><div class="top"><p class="l" style="margin:0">Al-Rawdha Mosque, Milton Keynes</p><button id="eb">Edit</button></div>
+<div class="c" id="ck"><button id="eb2" style="position:absolute;top:12px;right:12px">Edit</button><div id="clk">--:--</div><div id="dt"></div><div id="hj"></div></div>
+<div class="c" id="wc"><p class="l">Weather, Milton Keynes</p><div id="wx" class="e">Loading…</div></div>
+<div class="c" id="pr"><div class="top"><p class="l" style="margin:0">Al-Rawdha Mosque, Milton Keynes</p><button id="eb">Edit</button></div>
  <div class="nb"><p class="l">Next prayer</p><div class="nr"><div id="nn">-</div><div id="nc"></div></div></div>
  <div class="r h"><span>Prayer</span><span>Begins</span><span>Iqamah</span></div><div id="pt"></div><p class="note" id="pn"></p></div>
-<div class="row3"><div class="c"><p class="l">Coming this week</p><div id="wkv"></div></div><div class="c"><p class="l">Birthdays</p><div id="ev"></div></div><div class="c"><p class="l">Shopping list</p><div id="sh"></div></div></div>
+<div class="c" id="td"><p class="l" id="tdl">Today</p><div id="tdv"></div></div>
+<div class="c" id="wk"><p class="l">Coming this week</p><div id="wkv"></div></div>
+<div class="c" id="bd"><p class="l">Birthdays</p><div id="ev"></div></div>
+<div class="c" id="sh0"><p class="l">Shopping list</p><div id="sh"></div></div>
+<div class="c" id="rm"><p class="l">Daily reminder</p><div id="qv"></div></div>
+<div class="ft" id="ft"><div class="qr"><svg role="img" aria-label="QR code linking to this dashboard" viewBox="0 0 29 29" shape-rendering="crispEdges" class="segno"><path fill="#fff" d="M0 0h29v29h-29z"/><path class="qrline" stroke="#0b0f16" d="M0 0.5h7m3 0h1m3 0h1m3 0h1m1 0h1m1 0h7m-29 1h1m5 0h1m1 0h1m4 0h2m2 0h1m4 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h1m3 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h4m2 0h2m2 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m5 0h5m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h2m1 0h1m5 0h1m1 0h1m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m2 0h1m2 0h1m5 0h1m-21 1h1m5 0h1m1 0h3m2 0h2m2 0h1m2 0h3m2 0h3m-27 1h1m1 0h3m1 0h1m4 0h1m2 0h1m1 0h3m1 0h1m1 0h2m1 0h2m-24 1h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h3m3 0h3m-23 1h2m6 0h1m1 0h2m2 0h1m5 0h1m3 0h1m-25 1h2m2 0h2m1 0h1m3 0h1m2 0h1m2 0h1m1 0h1m1 0h2m4 0h1m-27 1h1m2 0h1m1 0h1m7 0h6m1 0h3m2 0h2m-27 1h1m1 0h1m1 0h6m2 0h4m4 0h1m2 0h2m-27 1h2m1 0h2m4 0h4m1 0h1m1 0h1m4 0h2m1 0h1m1 0h1m1 0h1m-28 1h1m1 0h1m1 0h2m1 0h2m1 0h3m1 0h1m1 0h1m2 0h1m4 0h2m-27 1h1m3 0h1m2 0h4m1 0h2m1 0h6m1 0h3m1 0h3m-29 1h3m3 0h5m1 0h1m2 0h5m2 0h1m2 0h1m2 0h1m-29 1h1m1 0h3m4 0h2m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m-24 1h1m1 0h2m2 0h1m2 0h2m1 0h1m2 0h1m1 0h1m1 0h6m1 0h3m-21 1h1m3 0h1m1 0h2m1 0h2m1 0h1m3 0h2m-26 1h7m2 0h1m2 0h1m2 0h3m1 0h2m1 0h1m1 0h3m-27 1h1m5 0h1m2 0h4m3 0h1m2 0h2m3 0h1m2 0h1m-28 1h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h2m1 0h1m2 0h7m1 0h1m-28 1h1m1 0h3m1 0h1m2 0h2m2 0h1m1 0h1m1 0h4m4 0h2m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h3m2 0h1m1 0h7m-28 1h1m5 0h1m2 0h2m1 0h2m7 0h1m1 0h1m1 0h2m1 0h1m-29 1h7m1 0h2m1 0h1m3 0h1m1 0h1m1 0h1m1 0h2m1 0h3"/></svg></div><div><div class="ftm">Scan to open this dashboard on your own phone or tablet.</div><div class="fts">It holds no private information, and anything you add stays on your own device only.</div><div class="fts">Built by Mohamed Elsobky</div></div></div>
 <div class="c" id="ed">
- <p class="l">Add an event, repeating session or birthday</p>
+ <div class="top"><p class="l" style="margin:0">Edit dashboard</p><button id="edone">Done</button></div>
+ <p class="l" style="margin-top:12px">Add an event, repeating session or birthday</p>
  <div class="f"><input id="en" placeholder="Tutor session" size="16">
  <select id="er"><option value="once">One time</option><option value="weekly">Every week</option><option value="daily">Every day</option><option value="monthly">Every month</option><option value="bday">Birthday (yearly)</option><option value="eid">Eid / special day (one time)</option></select>
  <select id="ew"><option value="0">Sunday</option><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option></select>
@@ -109,15 +119,21 @@ body.th-eid{background:linear-gradient(150deg,#06352b,#0f6e56 60%,#8a6a16)}
  <label class="e"><input id="ani" type="checkbox"> Important</label><button id="ana">Add</button></div>
  <div class="f" id="anc"></div>
  <div id="anl"></div>
- <p class="note" id="anh" style="color:#f09595">Tap an announcement on the main screen to dismiss it. Keep door codes and private details out of announcements.</p>
+ <p class="note" id="anh">Tap an announcement on the main screen to dismiss it. Keep door codes and private details out of announcements.</p>
  <p class="l" style="margin-top:14px">Add shopping items</p>
  <div class="f"><input id="sn" placeholder="Milk" size="18"><button id="sa">Add item</button><button id="sc">Clear ticked</button></div>
  <div id="sl"></div>
+ <p class="l" style="margin-top:14px">Leave-for-mosque reminder</p>
+ <div class="f"><label class="e">Travel time <input id="lvm" type="number" min="0" max="120" style="width:72px"> minutes (0 = off)</label></div>
+ <div class="f" id="lvp"></div>
+ <p class="l" style="margin-top:14px">Friday banner note (optional)</p>
+ <div class="f"><input id="frt" size="34" placeholder="Your own reminder for Fridays"></div>
+ <p class="l" style="margin-top:14px">Daily reminders, one per line (one is shown each day)</p>
+ <textarea id="eq" rows="4" style="width:100%" placeholder="Type your own reminders or duas here"></textarea>
  <p class="l" style="margin-top:14px">Hijri date adjustment</p>
  <div class="f"><select id="eh"><option value="-1">1 day earlier</option><option value="0">No adjustment</option><option value="1">1 day later</option></select></div>
- <p class="note">Saved on this iPad only. Tap an item on the main screen to tick it off.</p>
+ <p class="note">Saved on this device only. Tap an item on the main screen to tick it off.</p>
 </div>
-<div class="ft"><div class="qr"><svg role="img" aria-label="QR code linking to this dashboard" viewBox="0 0 29 29" shape-rendering="crispEdges" class="segno"><path fill="#fff" d="M0 0h29v29h-29z"/><path class="qrline" stroke="#0b0f16" d="M0 0.5h7m3 0h1m3 0h1m3 0h1m1 0h1m1 0h7m-29 1h1m5 0h1m1 0h1m4 0h2m2 0h1m4 0h1m5 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h2m2 0h1m3 0h2m2 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m1 0h1m1 0h4m2 0h2m2 0h1m1 0h1m1 0h3m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h2m5 0h5m1 0h1m1 0h3m1 0h1m-29 1h1m5 0h1m2 0h2m1 0h1m5 0h1m1 0h1m1 0h1m5 0h1m-29 1h7m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h1m1 0h7m-21 1h1m2 0h1m2 0h1m5 0h1m-21 1h1m5 0h1m1 0h3m2 0h2m2 0h1m2 0h3m2 0h3m-27 1h1m1 0h3m1 0h1m4 0h1m2 0h1m1 0h3m1 0h1m1 0h2m1 0h2m-24 1h1m1 0h1m2 0h1m1 0h1m1 0h1m1 0h3m3 0h3m-23 1h2m6 0h1m1 0h2m2 0h1m5 0h1m3 0h1m-25 1h2m2 0h2m1 0h1m3 0h1m2 0h1m2 0h1m1 0h1m1 0h2m4 0h1m-27 1h1m2 0h1m1 0h1m7 0h6m1 0h3m2 0h2m-27 1h1m1 0h1m1 0h6m2 0h4m4 0h1m2 0h2m-27 1h2m1 0h2m4 0h4m1 0h1m1 0h1m4 0h2m1 0h1m1 0h1m1 0h1m-28 1h1m1 0h1m1 0h2m1 0h2m1 0h3m1 0h1m1 0h1m2 0h1m4 0h2m-27 1h1m3 0h1m2 0h4m1 0h2m1 0h6m1 0h3m1 0h3m-29 1h3m3 0h5m1 0h1m2 0h5m2 0h1m2 0h1m2 0h1m-29 1h1m1 0h3m4 0h2m1 0h1m1 0h1m1 0h1m1 0h1m2 0h1m1 0h1m-24 1h1m1 0h2m2 0h1m2 0h2m1 0h1m2 0h1m1 0h1m1 0h6m1 0h3m-21 1h1m3 0h1m1 0h2m1 0h2m1 0h1m3 0h2m-26 1h7m2 0h1m2 0h1m2 0h3m1 0h2m1 0h1m1 0h3m-27 1h1m5 0h1m2 0h4m3 0h1m2 0h2m3 0h1m2 0h1m-28 1h1m1 0h3m1 0h1m2 0h1m1 0h1m1 0h2m1 0h1m2 0h7m1 0h1m-28 1h1m1 0h3m1 0h1m2 0h2m2 0h1m1 0h1m1 0h4m4 0h2m1 0h1m-29 1h1m1 0h3m1 0h1m2 0h1m2 0h1m1 0h3m2 0h1m1 0h7m-28 1h1m5 0h1m2 0h2m1 0h2m7 0h1m1 0h1m1 0h2m1 0h1m-29 1h7m1 0h2m1 0h1m3 0h1m1 0h1m1 0h1m1 0h2m1 0h3"/></svg></div><div><div class="ftm">Scan to open this dashboard on your own phone or tablet.</div><div class="fts">It holds no private information, and anything you add stays on your own device only.</div><div class="fts">Built by Mohamed Elsobky</div></div></div>
 </div>
 <script>(()=>{var pt=Object.defineProperty;var Mt=(t,e)=>{for(var n in e)pt(t,n,{get:e[n],enumerable:!0})};var nt={};Mt(nt,{CalculationMethod:()=>lt,CalculationParameters:()=>d,Coordinates:()=>x,HighLatitudeRule:()=>q,Madhab:()=>B,PolarCircleResolution:()=>C,Prayer:()=>m,PrayerTimes:()=>F,Qibla:()=>et,Rounding:()=>j,Shafaq:()=>Y,SunnahTimes:()=>Q});var B={Shafi:"shafi",Hanafi:"hanafi"};function ot(t){switch(t){case B.Shafi:return 1;case B.Hanafi:return 2;default:throw"Invalid Madhab"}}var Z={MiddleOfTheNight:"middleofthenight",SeventhOfTheNight:"seventhofthenight",TwilightAngle:"twilightangle",recommended(t){return t.latitude>48?Z.SeventhOfTheNight:Z.MiddleOfTheNight}},q=Z;var x=class{constructor(e,n){this.latitude=e,this.longitude=n}};var j={Nearest:"nearest",Up:"up",None:"none"};function L(t,e){let n=t.getFullYear(),s=t.getMonth(),r=t.getDate()+e,o=t.getHours(),i=t.getMinutes(),a=t.getSeconds();return new Date(n,s,r,o,i,a)}function v(t,e){return T(t,e*60)}function T(t,e){return new Date(t.getTime()+e*1e3)}function S(t,e=j.Nearest){let n=t.getUTCSeconds(),s=n>=30?60-n:-1*n;return e===j.Up?s=60-n:e===j.None&&(s=0),T(t,s)}function K(t){return!(t%4!==0||t%100===0&&t%400!==0)}function P(t){let e=0,s=[31,K(t.getFullYear())?29:28,31,30,31,30,31,31,30,31,30,31];for(let r=0;r<t.getMonth();r++)e+=s[r];return e+=t.getDate(),e}function tt(t){return t instanceof Date&&!isNaN(t.valueOf())}function h(t){return t*Math.PI/180}function D(t){return t*180/Math.PI}function G(t,e){return t-e*Math.floor(t/e)}function p(t){return G(t,360)}function it(t){return t>=-180&&t<=180?t:t-360*Math.round(t/360)}var Y={General:"general",Ahmer:"ahmer",Abyad:"abyad"};var y={meanSolarLongitude(t){let e=t,n=280.4664567,s=36000.76983*e,r=3032e-7*Math.pow(e,2),o=n+s+r;return p(o)},meanLunarLongitude(t){let e=t,n=218.3165,s=481267.8813*e,r=n+s;return p(r)},ascendingLunarNodeLongitude(t){let e=t,n=125.04452,s=1934.136261*e,r=.0020708*Math.pow(e,2),o=Math.pow(e,3)/45e4,i=n-s+r+o;return p(i)},meanSolarAnomaly(t){let e=t,n=357.52911,s=35999.05029*e,r=1537e-7*Math.pow(e,2),o=n+s-r;return p(o)},solarEquationOfTheCenter(t,e){let n=t,s=h(e),r=(1.914602-.004817*n-14e-6*Math.pow(n,2))*Math.sin(s),o=(.019993-101e-6*n)*Math.sin(2*s),i=289e-6*Math.sin(3*s);return r+o+i},apparentSolarLongitude(t,e){let n=t,r=e+y.solarEquationOfTheCenter(n,y.meanSolarAnomaly(n)),o=125.04-1934.136*n,i=r-.00569-.00478*Math.sin(h(o));return p(i)},meanObliquityOfTheEcliptic(t){let e=t,n=23.439291,s=.013004167*e,r=1639e-10*Math.pow(e,2),o=5036e-10*Math.pow(e,3);return n-s-r+o},apparentObliquityOfTheEcliptic(t,e){let n=t,s=e,r=125.04-1934.136*n;return s+.00256*Math.cos(h(r))},meanSiderealTime(t){let e=t,n=e*36525+2451545,s=280.46061837,r=360.98564736629*(n-2451545),o=387933e-9*Math.pow(e,2),i=Math.pow(e,3)/3871e4,a=s+r+o-i;return p(a)},nutationInLongitude(t,e,n,s){let r=e,o=n,i=s,a=-17.2/3600*Math.sin(h(i)),l=1.32/3600*Math.sin(2*h(r)),u=.23/3600*Math.sin(2*h(o)),c=.21/3600*Math.sin(2*h(i));return a-l-u+c},nutationInObliquity(t,e,n,s){let r=e,o=n,i=s,a=9.2/3600*Math.cos(h(i)),l=.57/3600*Math.cos(2*h(r)),u=.1/3600*Math.cos(2*h(o)),c=.09/3600*Math.cos(2*h(i));return a+l+u-c},altitudeOfCelestialBody(t,e,n){let s=t,r=e,o=n,i=Math.sin(h(s))*Math.sin(h(r)),a=Math.cos(h(s))*Math.cos(h(r))*Math.cos(h(o));return D(Math.asin(i+a))},approximateTransit(t,e,n){let s=t,r=e,o=n,i=s*-1,a=G((o+i-r)/360,1),l=G((12-s/15)/24,1);return a-l>.5?a-1:l-a>.5?a+1:a},correctedTransit(t,e,n,s,r,o){let i=t,a=e,l=n,u=s,c=r,f=o,A=a*-1,O=p(l+360.985647*i),R=p(y.interpolateAngles(u,c,f,i)),V=it(O-A-R)/-360;return(i+V)*24},correctedHourAngle(t,e,n,s,r,o,i,a,l,u,c){let f=t,A=e,O=r,R=o,U=i,V=a,N=l,_=u,W=c,J=n.longitude*-1,$=Math.sin(h(A))-Math.sin(h(n.latitude))*Math.sin(h(N)),X=Math.cos(h(n.latitude))*Math.cos(h(N)),k=D(Math.acos($/X)),E=s?f+k/360:f-k/360,b=p(O+360.985647*E),H=p(y.interpolateAngles(R,U,V,E)),st=y.interpolate(N,_,W,E),rt=b-J-H,gt=y.altitudeOfCelestialBody(n.latitude,st,rt)-A,dt=360*Math.cos(h(st))*Math.cos(h(n.latitude))*Math.sin(h(rt)),ft=gt/dt;return(E+ft)*24},interpolate(t,e,n,s){let r=t-e,o=n-t,i=o-r;return t+s/2*(r+o+s*i)},interpolateAngles(t,e,n,s){let r=p(t-e),o=p(n-t),i=o-r;return t+s/2*(r+o+s*i)},julianDay(t,e,n,s=0){let r=Math.trunc,o=r(e>2?t:t-1),i=r(e>2?e:e+12),a=n+s/24,l=r(o/100),u=r(2-l+r(l/4)),c=r(365.25*(o+4716)),f=r(30.6001*(i+1));return c+f+a+u-1524.5},julianCentury(t){return(t-2451545)/36525},seasonAdjustedMorningTwilight(t,e,n,s){let r=75+.5209090909090909*Math.abs(t),o=75+19.44/55*Math.abs(t),i=75+32.74/55*Math.abs(t),a=75+48.1/55*Math.abs(t),l=(function(){let u=y.daysSinceSolstice(e,n,t);return u<91?r+(o-r)/91*u:u<137?o+(i-o)/46*(u-91):u<183?i+(a-i)/46*(u-137):u<229?a+(i-a)/46*(u-183):u<275?i+(o-i)/46*(u-229):o+(r-o)/91*(u-275)})();return T(s,Math.round(l*-60))},seasonAdjustedEveningTwilight(t,e,n,s,r){let o,i,a,l;r===Y.Ahmer?(o=62+17.4/55*Math.abs(t),i=62-7.16/55*Math.abs(t),a=62+5.12/55*Math.abs(t),l=62+19.44/55*Math.abs(t)):r===Y.Abyad?(o=75+25.6/55*Math.abs(t),i=75+7.16/55*Math.abs(t),a=75+36.84/55*Math.abs(t),l=75+81.84/55*Math.abs(t)):(o=75+25.6/55*Math.abs(t),i=75+2.05/55*Math.abs(t),a=75-9.21/55*Math.abs(t),l=75+6.14/55*Math.abs(t));let u=(function(){let c=y.daysSinceSolstice(e,n,t);return c<91?o+(i-o)/91*c:c<137?i+(a-i)/46*(c-91):c<183?a+(l-a)/46*(c-137):c<229?l+(a-l)/46*(c-183):c<275?a+(i-a)/46*(c-229):i+(o-i)/91*(c-275)})();return T(s,Math.round(u*60))},daysSinceSolstice(t,e,n){let s,o=K(e)?173:172,i=K(e)?366:365;return n>=0?(s=t+10,s>=i&&(s=s-i)):(s=t-o,s<0&&(s=s+i)),s}},g=y;var I=class{constructor(e){let n=g.julianCentury(e),s=g.meanSolarLongitude(n),r=g.meanLunarLongitude(n),o=g.ascendingLunarNodeLongitude(n),i=h(g.apparentSolarLongitude(n,s)),a=g.meanSiderealTime(n),l=g.nutationInLongitude(n,s,r,o),u=g.nutationInObliquity(n,s,r,o),c=g.meanObliquityOfTheEcliptic(n),f=h(g.apparentObliquityOfTheEcliptic(n,c));this.declination=D(Math.asin(Math.sin(f)*Math.sin(i))),this.rightAscension=p(D(Math.atan2(Math.cos(f)*Math.sin(i),Math.cos(i)))),this.apparentSiderealTime=a+l*3600*Math.cos(h(c+u))/3600}};var w=class{constructor(e,n){let s=g.julianDay(e.getFullYear(),e.getMonth()+1,e.getDate(),0);this.observer=n,this.solar=new I(s),this.prevSolar=new I(s-1),this.nextSolar=new I(s+1);let r=g.approximateTransit(n.longitude,this.solar.apparentSiderealTime,this.solar.rightAscension),o=-50/60;this.approxTransit=r,this.transit=g.correctedTransit(r,n.longitude,this.solar.apparentSiderealTime,this.solar.rightAscension,this.prevSolar.rightAscension,this.nextSolar.rightAscension),this.sunrise=g.correctedHourAngle(r,o,n,!1,this.solar.apparentSiderealTime,this.solar.rightAscension,this.prevSolar.rightAscension,this.nextSolar.rightAscension,this.solar.declination,this.prevSolar.declination,this.nextSolar.declination),this.sunset=g.correctedHourAngle(r,o,n,!0,this.solar.apparentSiderealTime,this.solar.rightAscension,this.prevSolar.rightAscension,this.nextSolar.rightAscension,this.solar.declination,this.prevSolar.declination,this.nextSolar.declination)}hourAngle(e,n){return g.correctedHourAngle(this.approxTransit,e,this.observer,n,this.solar.apparentSiderealTime,this.solar.rightAscension,this.prevSolar.rightAscension,this.nextSolar.rightAscension,this.solar.declination,this.prevSolar.declination,this.nextSolar.declination)}afternoon(e){let n=Math.abs(this.observer.latitude-this.solar.declination),s=e+Math.tan(h(n)),r=D(Math.atan(1/s));return this.hourAngle(r,!0)}};var C={AqrabBalad:"AqrabBalad",AqrabYaum:"AqrabYaum",Unresolved:"Unresolved"},at=.5,At=65,z=t=>!isNaN(t.sunrise)&&!isNaN(t.sunset),ht=(t,e,n=1,s=1)=>{if(n>Math.ceil(365/2))return null;let r=new Date(e.getTime());r.setDate(r.getDate()+s*n);let o=L(r,1),i=new w(r,t),a=new w(o,t);return!z(i)||!z(a)?ht(t,e,n+(s>0?0:1),-s):{date:e,tomorrow:o,coordinates:t,solarTime:i,tomorrowSolarTime:a}},ut=(t,e,n)=>{let s=new w(e,{...t,latitude:n}),r=L(e,1),o=new w(r,{...t,latitude:n});return!z(s)||!z(o)?Math.abs(n)>=At?ut(t,e,n-Math.sign(n)*at):null:{date:e,tomorrow:r,coordinates:new x(n,t.longitude),solarTime:s,tomorrowSolarTime:o}},ct=(t,e,n)=>{let s={date:e,tomorrow:L(e,1),coordinates:n,solarTime:new w(e,n),tomorrowSolarTime:new w(L(e,1),n)};switch(t){case C.AqrabYaum:return ht(n,e)||s;case C.AqrabBalad:{let{latitude:r}=n;return ut(n,e,r-Math.sign(r)*at)||s}default:return s}};var d=class{madhab=B.Shafi;highLatitudeRule=q.MiddleOfTheNight;adjustments={fajr:0,sunrise:0,dhuhr:0,asr:0,maghrib:0,isha:0};methodAdjustments={fajr:0,sunrise:0,dhuhr:0,asr:0,maghrib:0,isha:0};polarCircleResolution=C.Unresolved;rounding=j.Nearest;shafaq=Y.General;constructor(e,n=0,s=0,r=0,o=0){this.method=e,this.fajrAngle=n,this.ishaAngle=s,this.ishaInterval=r,this.maghribAngle=o,this.method===null&&(this.method="Other")}nightPortions(){switch(this.highLatitudeRule){case q.MiddleOfTheNight:return{fajr:1/2,isha:1/2};case q.SeventhOfTheNight:return{fajr:1/7,isha:1/7};case q.TwilightAngle:return{fajr:this.fajrAngle/60,isha:this.ishaAngle/60};default:throw`Invalid high latitude rule found when attempting to compute night portions: ${this.highLatitudeRule}`}}};var Tt={MuslimWorldLeague(){let t=new d("MuslimWorldLeague",18,17);return t.methodAdjustments.dhuhr=1,t},Egyptian(){let t=new d("Egyptian",19.5,17.5);return t.methodAdjustments.dhuhr=1,t},Karachi(){let t=new d("Karachi",18,18);return t.methodAdjustments.dhuhr=1,t},UmmAlQura(){return new d("UmmAlQura",18.5,0,90)},Dubai(){let t=new d("Dubai",18.2,18.2);return t.methodAdjustments={...t.methodAdjustments,sunrise:-3,dhuhr:3,asr:3,maghrib:3},t},MoonsightingCommittee(){let t=new d("MoonsightingCommittee",18,18);return t.methodAdjustments={...t.methodAdjustments,dhuhr:5,maghrib:3},t},NorthAmerica(){let t=new d("NorthAmerica",15,15);return t.methodAdjustments.dhuhr=1,t},Kuwait(){return new d("Kuwait",18,17.5)},Qatar(){return new d("Qatar",18,0,90)},Singapore(){let t=new d("Singapore",20,18);return t.methodAdjustments.dhuhr=1,t.rounding=j.Up,t},Tehran(){return new d("Tehran",17.7,14,0,4.5)},Turkey(){let t=new d("Turkey",18,17);return t.methodAdjustments={...t.methodAdjustments,sunrise:-7,dhuhr:5,asr:4,maghrib:7},t},Other(){return new d("Other",0,0)}},lt=Tt;var wt={Fajr:"fajr",Sunrise:"sunrise",Dhuhr:"dhuhr",Asr:"asr",Maghrib:"maghrib",Isha:"isha",None:"none"},m=wt;var M=class{constructor(e){return this.hours=Math.floor(e),this.minutes=Math.floor((e-this.hours)*60),this.seconds=Math.floor((e-(this.hours+this.minutes/60))*60*60),this}utcDate(e,n,s){return new Date(Date.UTC(e,n,s,this.hours,this.minutes,this.seconds))}};var mt=55,F=class{constructor(e,n,s){this.coordinates=e,this.date=n,this.calculationParameters=s;let r=new w(n,e),o,i,a,l,u,c,f,A;a=new M(r.transit).utcDate(n.getFullYear(),n.getMonth(),n.getDate()),i=new M(r.sunrise).utcDate(n.getFullYear(),n.getMonth(),n.getDate()),u=new M(r.sunset).utcDate(n.getFullYear(),n.getMonth(),n.getDate());let O=L(n,1),R=new w(O,e),U=s.polarCircleResolution;if((!tt(i)||!tt(u)||isNaN(R.sunrise))&&U!==C.Unresolved){let b=ct(U,n,e);r=b.solarTime,R=b.tomorrowSolarTime;let H=[n.getFullYear(),n.getMonth(),n.getDate()];a=new M(r.transit).utcDate(...H),i=new M(r.sunrise).utcDate(...H),u=new M(r.sunset).utcDate(...H)}l=new M(r.afternoon(ot(s.madhab))).utcDate(n.getFullYear(),n.getMonth(),n.getDate());let V=new M(R.sunrise).utcDate(O.getFullYear(),O.getMonth(),O.getDate()),N=(Number(V)-Number(u))/1e3;o=new M(r.hourAngle(-1*s.fajrAngle,!1)).utcDate(n.getFullYear(),n.getMonth(),n.getDate()),s.method==="MoonsightingCommittee"&&e.latitude>=mt&&(A=N/7,o=T(i,-A));let _=(function(){return s.method==="MoonsightingCommittee"?g.seasonAdjustedMorningTwilight(e.latitude,P(n),n.getFullYear(),i):(A=s.nightPortions().fajr*N,T(i,-A))})();if((isNaN(o.getTime())||_>o)&&(o=_),s.ishaInterval>0)f=v(u,s.ishaInterval);else{f=new M(r.hourAngle(-1*s.ishaAngle,!0)).utcDate(n.getFullYear(),n.getMonth(),n.getDate()),s.method==="MoonsightingCommittee"&&e.latitude>=mt&&(A=N/7,f=T(u,A));let b=(function(){return s.method==="MoonsightingCommittee"?g.seasonAdjustedEveningTwilight(e.latitude,P(n),n.getFullYear(),u,s.shafaq):(A=s.nightPortions().isha*N,T(u,A))})();(isNaN(f.getTime())||b<f)&&(f=b)}if(c=u,s.maghribAngle){let b=new M(r.hourAngle(-1*s.maghribAngle,!0)).utcDate(n.getFullYear(),n.getMonth(),n.getDate());u<b&&f>b&&(c=b)}let W=(s.adjustments.fajr||0)+(s.methodAdjustments.fajr||0),J=(s.adjustments.sunrise||0)+(s.methodAdjustments.sunrise||0),$=(s.adjustments.dhuhr||0)+(s.methodAdjustments.dhuhr||0),X=(s.adjustments.asr||0)+(s.methodAdjustments.asr||0),k=(s.adjustments.maghrib||0)+(s.methodAdjustments.maghrib||0),E=(s.adjustments.isha||0)+(s.methodAdjustments.isha||0);this.fajr=S(v(o,W),s.rounding),this.sunrise=S(v(i,J),s.rounding),this.dhuhr=S(v(a,$),s.rounding),this.asr=S(v(l,X),s.rounding),this.sunset=S(u,s.rounding),this.maghrib=S(v(c,k),s.rounding),this.isha=S(v(f,E),s.rounding)}timeForPrayer(e){return e===m.Fajr?this.fajr:e===m.Sunrise?this.sunrise:e===m.Dhuhr?this.dhuhr:e===m.Asr?this.asr:e===m.Maghrib?this.maghrib:e===m.Isha?this.isha:null}currentPrayer(e=new Date){return e>=this.isha?m.Isha:e>=this.maghrib?m.Maghrib:e>=this.asr?m.Asr:e>=this.dhuhr?m.Dhuhr:e>=this.sunrise?m.Sunrise:e>=this.fajr?m.Fajr:m.None}nextPrayer(e=new Date){return e>=this.isha?m.None:e>=this.maghrib?m.Isha:e>=this.asr?m.Maghrib:e>=this.dhuhr?m.Asr:e>=this.sunrise?m.Dhuhr:e>=this.fajr?m.Sunrise:m.Fajr}};function et(t){let e=new x(21.4225241,39.8261818),n=Math.sin(h(e.longitude)-h(t.longitude)),s=Math.cos(h(t.latitude))*Math.tan(h(e.latitude)),r=Math.sin(h(t.latitude))*Math.cos(h(e.longitude)-h(t.longitude)),o=Math.atan2(n,s-r);return p(D(o))}var Q=class{constructor(e){let n=e.date,s=L(n,1),o=(new F(e.coordinates,s,e.calculationParameters).fajr.getTime()-e.maghrib.getTime())/1e3;this.middleOfTheNight=S(T(e.maghrib,o/2)),this.lastThirdOfTheNight=S(T(e.maghrib,o*(2/3)))}};window.Adhan=nt;})();
 </script>
@@ -195,17 +211,46 @@ function lab(n){return n===0?"Today":n===1?"Tomorrow":"in "+n+" days"}
 function desc(e){var w=e.r==="weekly"?"Every "+DN[e.w]:e.r==="daily"?"Every day":e.r==="monthly"?"Monthly from "+e.d:e.b?"Birthday "+e.d:e.k?"Special day "+e.d:e.r==="yearly"?"Yearly "+e.d:e.d;return e.n+" · "+w+(e.t?" · "+e.t:"")+(e.p?" · private":"")}
 function act(now){var k=key(now);return S.a.filter(function(a){return !a.x&&(!a.d||a.d>=k)}).sort(function(a,b){return (b.i?1:0)-(a.i?1:0)})}
 function sd(q){return pd(q).toLocaleDateString("en-GB",{day:"numeric",month:"short"})}
+function fitOn(){return document.documentElement.classList.contains("fit")}
+var HF2=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{day:"numeric",month:"numeric",year:"numeric"});
+function hp(now,sh){var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+(+S.h||0)+sh,12),o={};HF2.formatToParts(d).forEach(function(x){if(x.type==="month")o.m=+x.value;if(x.type==="day")o.d=+x.value});return o}
+var PK=[0,2,3,4,5],PN=["Fajr","Dhuhr / Jumu’ah","Asr","Maghrib","Isha"];
+function leaveBars(now,t){
+ var out=[],lv=S.lv||{},m=+lv.m||0;if(!m)return out;
+ PK.forEach(function(ix,j){
+  if(!(lv.p&&lv.p[j]))return;var pr=t[ix];if(!pr.i)return;
+  var iq=at(now,pr.i),lt=new Date(iq.getTime()-m*60000);
+  if(now>=new Date(lt.getTime()-15*60000)&&now<iq){var mn=Math.ceil((lt-now)/60000);
+   out.push({t:mn>0?"Leave for "+pr.n+" in "+mn+" min":"Time to leave for "+pr.n,s:"Iqamah "+fm(pr.i)+" · "+m+" min travel",c:"im"})}
+ });
+ return out;
+}
+function ramBar(now,t){
+ var h=hp(now,0);if(h.m!==9)return null;
+ var f=at(now,t[0].b),mg=at(now,t[4].b),nx,lb;
+ if(now<f){nx=f;lb="Suhoor ends"}else if(now<mg){nx=mg;lb="Iftar"}else{var tm=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);nx=at(tm,day(tm)[0].b);lb="Suhoor ends"}
+ var mn=Math.max(0,Math.round((nx-now)/60000)),hh=Math.floor(mn/60);
+ return {t:(h.d===1?"Ramadan Mubarak":"Ramadan day "+h.d)+" · "+lb+" in "+(hh?hh+"h ":"")+(mn%60)+"m",s:"Suhoor ends "+fm(t[0].b)+" · Iftar "+fm(t[4].b),c:"rm2"};
+}
+function tg(a){return a.m==="today"?"Today":a.m==="until"?"Until "+sd(a.d):""}
+function bars(now){
+ var out=[],k=key(now),t=day(now),n0=S.a.length;
+ S.a=S.a.filter(function(a){return !a.d||a.d>=k});if(S.a.length!==n0)save();
+ out=out.concat(leaveBars(now,t));
+ var an=act(now);
+ an.filter(function(a){return a.i}).forEach(function(a){out.push({t:a.t,s:tg(a),c:"im",a:a})});
+ if(now.getDay()===5&&now<at(now,t[3].b))out.push({t:"Jumu’ah Mubarak",s:"Jumu’ah prayer "+fm(t[2].i||t[2].b)+(S.fr?" · "+S.fr:""),c:"fr"});
+ var rb=ramBar(now,t);if(rb)out.push(rb);
+ an.filter(function(a){return !a.i}).forEach(function(a){out.push({t:a.t,s:tg(a),c:"",a:a})});
+ return out;
+}
 function renderA(now){
- var k=key(now),n0=S.a.length;
- S.a=S.a.filter(function(a){return !a.d||a.d>=k});
- if(S.a.length!==n0)save();
- var box=$("an"),lst=$("anl"),l=act(now);
+ var box=$("an"),lst=$("anl"),all=bars(now),lim=fitOn()?2:6,l=all.slice(0,lim);
  box.textContent="";lst.textContent="";
- l.forEach(function(a){
-  var r=mk("div","","am"+(a.i?" im":""));r.appendChild(mk("span",a.t));
-  r.appendChild(mk("small",a.m==="today"?"Today":a.m==="until"?"Until "+sd(a.d):""));
-  r.onclick=function(){a.x=true;save();renderL()};box.appendChild(r)});
+ l.forEach(function(x){var r=mk("div","","am "+x.c);r.appendChild(mk("span",x.t));if(x.s||(all.length>lim&&x===l[l.length-1]))r.appendChild(mk("small",(x.s||"")+(all.length>lim&&x===l[l.length-1]?(x.s?" · ":"")+"+"+(all.length-lim)+" more":"")));
+  if(x.a)r.onclick=function(){x.a.x=true;save();renderL()};box.appendChild(r)});
  box.style.display=l.length?"":"none";
+ document.querySelector(".w").setAttribute("data-b",String(l.length));
  S.a.forEach(function(a,j){var r=mk("div","","i"+(a.x?" d":""));r.appendChild(mk("span",a.t+" · "+(a.m==="today"?"today":a.m==="until"?"until "+sd(a.d):"until removed")+(a.i?" · important":"")));var b=mk("button","Remove");b.onclick=function(){S.a.splice(j,1);save();renderL()};r.appendChild(b);lst.appendChild(r)});
 }
 ['Amazon delivery today','Parcel expected today','Guests arriving today','Bins out tonight'].forEach(function(t){var b=mk("button",t);b.onclick=function(){$("ant").value=t};$("anc").appendChild(b)});
@@ -218,32 +263,55 @@ $("ana").onclick=function(){
  var a={t:t,m:m,i:$("ani").checked,x:false};
  if(m==="today")a.d=key(new Date());if(m==="until")a.d=d;
  S.a.push(a);$("ant").value="";$("ani").checked=false;$("and").value="";
- h.textContent="Added. Tap an announcement on the main screen to dismiss it. Keep door codes and private details out of announcements.";h.style.color="";
+ h.textContent="Added. Tap an announcement on the main screen to dismiss it.";h.style.color="";
  save();renderL();
 };
+PN.forEach(function(n,j){var l=mk("label","","e");var c=document.createElement("input");c.type="checkbox";c.id="lv"+j;c.onchange=svLv;l.appendChild(c);l.appendChild(document.createTextNode(" "+n+"  "));$("lvp").appendChild(l)});
+function svLv(){S.lv={m:+$("lvm").value||0,p:PK.map(function(x,j){return $("lv"+j).checked})};save();renderL()}
+$("lvm").oninput=svLv;
+$("frt").oninput=function(){S.fr=$("frt").value.trim();save();renderL()};
+$("eq").oninput=function(){S.q=$("eq").value.split("\n").map(function(x){return x.trim()}).filter(Boolean);save();renderL()};
+(function(){var lv=S.lv||{};$("lvm").value=lv.m||0;PK.forEach(function(x,j){$("lv"+j).checked=!!(lv.p&&lv.p[j])});$("frt").value=S.fr||"";$("eq").value=(S.q||[]).join("\n")})();
 function renderL(){
- var now=new Date(),sh=$("sh"),el=$("el"),sl=$("sl"),tdv=$("tdv"),wkv=$("wkv"),bdv=$("ev");
- [sh,el,sl,tdv,wkv,bdv].forEach(function(x){x.textContent=""});
- var today=evOn(now);
- if(!today.length)tdv.appendChild(mk("div","Nothing scheduled today.","e"));
- today.forEach(function(e){var r=mk("div","","ev"+(e.b?" bd":(e.k?" ek":"")));r.appendChild(mk("b",e.t||"All day"));r.appendChild(mk("span",lbl(e,now)));tdv.appendChild(r)});
- var any=false;
- for(var k=1;k<=6;k++){
+ var now=new Date(),F=fitOn(),sh=$("sh"),el=$("el"),sl=$("sl"),tdv=$("tdv"),wkv=$("wkv"),bdv=$("ev"),qv=$("qv");
+ [sh,el,sl,tdv,wkv,bdv,qv].forEach(function(x){x.textContent=""});
+ var t=day(now),after=now>=at(now,t[5].b),off=after?1:0,base=new Date(now.getFullYear(),now.getMonth(),now.getDate()+off);
+ $("tdl").textContent=after?"Tomorrow":"Today";
+ var today=evOn(base),maxT=F?2:30;
+ if(!today.length)tdv.appendChild(mk("div",after?"Nothing scheduled tomorrow.":"Nothing scheduled today.","e"));
+ today.slice(0,maxT).forEach(function(e){var r=mk("div","","ev"+(e.b?" bd":(e.k?" ek":"")));r.appendChild(mk("b",e.t||"All day"));r.appendChild(mk("span",lbl(e,base)));tdv.appendChild(r)});
+ if(today.length>maxT)tdv.appendChild(mk("div","+"+(today.length-maxT)+" more","more"));
+ var rows=0,maxR=F?(document.documentElement.classList.contains("port")?5:7):60,any=false,hid=0;
+ for(var k=off+1;k<=off+6;k++){
   var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+k),l=evOn(d);if(!l.length)continue;any=true;
-  wkv.appendChild(mk("div",k===1?"Tomorrow":DN[d.getDay()]+" "+d.getDate(),"gh"));
-  l.forEach(function(e){var r=mk("div","","wv");r.appendChild(mk("b",e.t||"All day"));r.appendChild(mk("span",lbl(e,d)));wkv.appendChild(r)});
+  if(rows+1+l.length>maxR&&rows>0){hid+=l.length;continue}
+  rows+=1;wkv.appendChild(mk("div",(k===1&&!off)?"Tomorrow":DN[d.getDay()]+" "+d.getDate(),"gh"));
+  l.forEach(function(e){if(rows>=maxR){hid++;return}rows++;var r=mk("div","","wv");r.appendChild(mk("b",e.t||"All day"));r.appendChild(mk("span",lbl(e,d)));wkv.appendChild(r)});
  }
  if(!any)wkv.appendChild(mk("div","Nothing else this week.","e"));
- var bs=S.e.filter(function(e){return e.b&&e.d}).map(function(e){var x=nb(e,now);return {e:e,n:x.n,d:x.d}}).sort(function(a,b){return a.n-b.n}).slice(0,3);
+ if(hid)wkv.appendChild(mk("div","+"+hid+" more","more"));
+ var bs=S.e.filter(function(e){return e.b&&e.d}).map(function(e){var x=nb(e,now);return {e:e,n:x.n,d:x.d}}).sort(function(a,b){return a.n-b.n}).slice(0,F?2:3);
  if(!bs.length)bdv.appendChild(mk("div","Tap Edit to add birthdays.","e"));
  bs.forEach(function(x){var r=mk("div","","i");r.appendChild(mk("span",lbl(x.e,x.d)));r.appendChild(mk("span",lab(x.n)));bdv.appendChild(r)});
  if(!S.s.length)sh.appendChild(mk("div","Nothing needed. Tap Edit to add items.","e"));
- S.s.slice(0,7).forEach(function(s,k){var r=mk("div",s.t,"i"+(s.x?" d":""));r.onclick=function(){s.x=!s.x;save();renderL()};sh.appendChild(r)});
+ S.s.slice(0,F?3:7).forEach(function(s){var r=mk("div",s.t,"i"+(s.x?" d":""));r.onclick=function(){s.x=!s.x;save();renderL()};sh.appendChild(r)});
+ if(S.q&&S.q.length)qv.appendChild(mk("div",S.q[Math.floor(Date.UTC(now.getFullYear(),now.getMonth(),now.getDate())/864e5)%S.q.length],"qt"));
+ else qv.appendChild(mk("div","Add your own reminders in Edit.","e"));
  S.e.forEach(function(e,k){var r=mk("div","","i");r.appendChild(mk("span",desc(e)));var b=mk("button","Remove");b.onclick=function(){S.e.splice(k,1);save();renderL()};r.appendChild(b);el.appendChild(r)});
  S.s.forEach(function(s,k){var r=mk("div","","i");r.appendChild(mk("span",s.t));var b=mk("button","Remove");b.onclick=function(){S.s.splice(k,1);save();renderL()};r.appendChild(b);sl.appendChild(r)});
  renderA(now);
  theme(now);
 }
+function fit(){
+ var h=document.documentElement,b=document.body;
+ h.className="fit";var bw=b.clientWidth,bh=b.clientHeight;
+ if(bw<700){h.className="flow"}
+ else{var land=bw>=bh,W=land?1200:860,H=land?860:1200,w=document.querySelector(".w");
+  h.className="fit "+(land?"land":"port");
+  w.style.setProperty("--W",W+"px");w.style.setProperty("--H",H+"px");w.style.setProperty("--s",Math.min(bw/W,bh/H));}
+ if(window.renderL)renderL();
+}
+window.addEventListener("resize",fit);window.addEventListener("orientationchange",function(){setTimeout(fit,200)});
 function te(){var p=$("ed");p.classList.toggle("o");if(p.classList.contains("o")&&p.scrollIntoView){try{p.scrollIntoView({behavior:"smooth",block:"start"})}catch(x){p.scrollIntoView()}}}
 $("eh").value=String(+S.h||0);$("eh").onchange=function(){S.h=+$("eh").value;save();last="";tick()};
 $("eb").onclick=te;$("eb2").onclick=te;
@@ -294,7 +362,7 @@ function theme(now){
  var ev=evOn(now),bd=ev.filter(function(e){return e.b}),ek=ev.filter(function(e){return e.k});
  if(ek.length)c="th-eid";else if(bd.length)c="th-bday";
  var h=now.getHours(),special=bd.length||ek.length;
- document.body.className=c+((h>=23||h<5)&&!special?" dim":"");
+ var bc=document.body.classList;["th-night","th-dawn","th-day","th-gold","th-dusk","th-bday","th-eid","dim"].forEach(function(x){bc.remove(x)});bc.add(c);if((h>=23||h<5)&&!special)bc.add("dim");
  var sp=$("sp"),parts=[],sub=[];
  if(bd.length){
   var nm=bd.filter(function(e){return !e.p}).map(function(e){return e.n.replace(/[’']?s?\s*birthday/i,"").trim()}).filter(Boolean);
@@ -355,5 +423,5 @@ function wx(){
  }catch(x){wf()}
 }
 function wf(){$("wx").textContent="Weather unavailable right now. Check the internet connection."}
-loadJ();setInterval(loadJ,3600000);tick();setInterval(tick,1000);wx();setInterval(wx,900000);
+fit();loadJ();setInterval(loadJ,3600000);tick();setInterval(tick,1000);wx();setInterval(wx,900000);
 </script></body></html>
