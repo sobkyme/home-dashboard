@@ -16,6 +16,7 @@ body.dim .w{opacity:.45}
 .l{font-size:13px;color:var(--mu);margin:0 0 8px}
 #clk{font-size:clamp(64px,13vw,140px);font-weight:500;line-height:1;letter-spacing:-2px}
 #dt{font-size:20px;color:var(--mu);margin-top:6px}
+#hj{font-size:20px;color:var(--ac3);margin-top:2px}
 .nx{background:var(--ac2);border-color:var(--ac2)}
 .nx .l{color:#9fe1cb}
 #nn{font-size:30px;font-weight:500;color:#e1f5ee}
@@ -47,9 +48,9 @@ select,input{background:#0e1218;color:var(--tx);border:1px solid var(--line);bor
 </style></head><body>
 <div class="w">
 <div class="col">
- <div class="c"><div id="clk">--:--</div><div id="dt"></div></div>
- <div class="c nx"><p class="l">Next prayer</p><div id="nn">-</div><div id="nc"></div></div>
+ <div class="c" style="position:relative"><button id="eb2" style="position:absolute;top:12px;right:12px">Edit</button><div id="clk">--:--</div><div id="dt"></div><div id="hj"></div></div>
  <div class="c"><p class="l">Weather, Milton Keynes</p><div id="wx" class="e">Loading…</div></div>
+ <div class="c nx"><p class="l">Next prayer</p><div id="nn">-</div><div id="nc"></div></div>
 </div>
 <div class="c"><div class="top"><p class="l" style="margin:0">Al-Rawdha Mosque, Milton Keynes</p><button id="eb">Edit</button></div>
  <div class="r h" style="margin-top:8px"><span>Prayer</span><span>Begins</span><span>Iqamah</span></div><div id="pt"></div><p class="note" id="pn"></p></div>
@@ -67,6 +68,8 @@ select,input{background:#0e1218;color:var(--tx);border:1px solid var(--line);bor
  <p class="l" style="margin-top:14px">Add shopping items</p>
  <div class="f"><input id="sn" placeholder="Milk" size="18"><button id="sa">Add item</button><button id="sc">Clear ticked</button></div>
  <div id="sl"></div>
+ <p class="l" style="margin-top:14px">Hijri date adjustment</p>
+ <div class="f"><select id="eh"><option value="-1">1 day earlier</option><option value="0">No adjustment</option><option value="1">1 day later</option></select></div>
  <p class="note">Saved on this iPad only. Tap an item on the main screen to tick it off.</p>
 </div>
 </div>
@@ -116,6 +119,12 @@ var S={e:[],s:[]};
 try{var raw=localStorage.getItem("hd1");if(raw){var o=JSON.parse(raw);if(o&&o.e&&o.s)S=o}}catch(x){}
 S.e.forEach(function(e){if(!e.r)e.r=e.y?"yearly":"once"});
 function save(){try{localStorage.setItem("hd1",JSON.stringify(S))}catch(x){}}
+var HF=new Intl.DateTimeFormat("en-GB-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"});
+function hj(now){
+ var add=(+S.h||0),m=day(now)[4];
+ if(m&&now>=at(now,m.b))add+=1;
+ return HF.format(new Date(now.getFullYear(),now.getMonth(),now.getDate()+add,12));
+}
 var DN=["Sunday","Monday","Tuesday","Wednesday","Thursday","Friday","Saturday"];
 function pd(q){var p=q.split("-");return new Date(+p[0],+p[1]-1,+p[2])}
 function occ(e,d){
@@ -158,7 +167,9 @@ function renderL(){
  S.e.forEach(function(e,k){var r=mk("div","","i");r.appendChild(mk("span",desc(e)));var b=mk("button","Remove");b.onclick=function(){S.e.splice(k,1);save();renderL()};r.appendChild(b);el.appendChild(r)});
  S.s.forEach(function(s,k){var r=mk("div","","i");r.appendChild(mk("span",s.t));var b=mk("button","Remove");b.onclick=function(){S.s.splice(k,1);save();renderL()};r.appendChild(b);sl.appendChild(r)});
 }
-$("eb").onclick=function(){$("ed").classList.toggle("o")};
+function te(){var p=$("ed");p.classList.toggle("o");if(p.classList.contains("o")&&p.scrollIntoView){try{p.scrollIntoView({behavior:"smooth",block:"start"})}catch(x){p.scrollIntoView()}}}
+$("eh").value=String(+S.h||0);$("eh").onchange=function(){S.h=+$("eh").value;save();last="";tick()};
+$("eb").onclick=te;$("eb2").onclick=te;
 function fv(){var r=$("er").value;$("ew").style.display=r==="weekly"?"":"none";$("ed2").style.display=(r==="weekly"||r==="daily")?"none":"";$("ed2").title=r==="bday"?"Birth date":"Date"}
 $("er").onchange=fv;$("ew").value=String(new Date().getDay());fv();
 $("ea").onclick=function(){
@@ -177,7 +188,7 @@ function tick(){
  var now=new Date(),k=now.getFullYear()+"-"+now.getMonth()+"-"+now.getDate()+"-"+now.getHours()+"-"+now.getMinutes();
  $("clk").textContent=("0"+now.getHours()).slice(-2)+":"+("0"+now.getMinutes()).slice(-2);
  $("dt").textContent=now.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
- if(k!==last){if(now.getHours()===0&&now.getMinutes()===0)loadJ();last=k;renderP(now);cd(now);renderL();var h=now.getHours();document.body.className=(h>=23||h<5)?"dim":""}
+ if(k!==last){$("hj").textContent=hj(now);if(now.getHours()===0&&now.getMinutes()===0)loadJ();last=k;renderP(now);cd(now);renderL();var h=now.getHours();document.body.className=(h>=23||h<5)?"dim":""}
 }
 var WC={0:"Clear",1:"Mostly clear",2:"Partly cloudy",3:"Cloudy",45:"Fog",48:"Fog",51:"Drizzle",53:"Drizzle",55:"Drizzle",61:"Light rain",63:"Rain",65:"Heavy rain",71:"Snow",73:"Snow",75:"Heavy snow",80:"Showers",81:"Showers",82:"Heavy showers",95:"Thunderstorm"};
 function wx(){
