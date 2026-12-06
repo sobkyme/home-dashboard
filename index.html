@@ -58,6 +58,15 @@ body.th-eid{background:linear-gradient(150deg,#06352b,#0f6e56 60%,#8a6a16)}
 .am{display:flex;justify-content:space-between;gap:14px;align-items:center;font-size:clamp(20px,3vw,28px);font-weight:500;padding:14px 18px;border-radius:14px;background:rgba(122,215,240,.16);border-left:8px solid #7ad7f0;color:#fff}
 .am.im{background:rgba(242,196,90,.24);border-left-color:#f2c45a}
 .am small{font-size:13px;font-weight:400;color:#cfd8e6;white-space:nowrap}
+#wh{display:flex;flex-direction:column;gap:8px;margin-top:12px}
+.hc{display:flex;align-items:center;gap:12px;font-size:clamp(20px,3vw,26px);font-weight:600;color:#fff;padding:12px 16px;border-radius:14px}
+.hc span{font-size:1.5em;line-height:1}
+.hc.rain{background:#1e6fd9;animation:pu 2.4s ease-in-out infinite}
+.hc.cold{background:#5b46c9}.hc.cool{background:#2a7f9e}.hc.mild{background:#2f8f6b}.hc.warm{background:#c97d14}.hc.hot{background:#c93d1e}
+.hc.ice{background:#1b8ea6}.hc.wind{background:#566277}.hc.uv{background:#a87d0c}.hc.storm{background:#a32d2d}
+@keyframes pu{50%{transform:scale(1.025)}}
+.wr{border-color:#4aa3ff!important;box-shadow:0 0 0 2px rgba(74,163,255,.45)}
+@media (prefers-reduced-motion:reduce){.hc.rain{animation:none}}
 .ev.ek{background:#0f6e56;border-left-color:#f2c45a}
 #cf{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;overflow:hidden;z-index:5}
 #cf i{position:absolute;top:-30px;font-style:normal;animation:fall linear infinite}
@@ -306,16 +315,40 @@ function tick(){
  if(k!==last){$("hj").textContent=hj(now);if(now.getHours()===0&&now.getMinutes()===0)loadJ();last=k;renderP(now);cd(now);renderL();theme(now)}
 }
 var WC={0:"Clear",1:"Mostly clear",2:"Partly cloudy",3:"Cloudy",45:"Fog",48:"Fog",51:"Drizzle",53:"Drizzle",55:"Drizzle",61:"Light rain",63:"Rain",65:"Heavy rain",71:"Snow",73:"Snow",75:"Heavy snow",80:"Showers",81:"Showers",82:"Heavy showers",95:"Thunderstorm"};
+function advice(c,hrs,uv,now){
+ var out=[],t=c.temperature_2m,f=c.apparent_temperature,cd=c.weather_code,w=c.wind_speed_10m,p=c.precipitation||0,i,soon=null;
+ var wet=function(x){return (x>=51&&x<=67)||(x>=80&&x<=82)||x>=95},sn=function(x){return (x>=71&&x<=77)||x===85||x===86};
+ var rainNow=p>=0.1||wet(cd),snowNow=sn(cd),windy=w>=48,fl=Math.round(f);
+ if(!rainNow&&!snowNow)for(i=0;i<hrs.length&&i<3;i++){if((hrs[i].pp>=40&&hrs[i].pr>=0.1)||hrs[i].pr>=0.5){soon=hrs[i];break}}
+ if(cd>=95)out.push({k:"storm",e:"⚡",t:"Thunderstorm: stay indoors if you can"});
+ else if(snowNow)out.push({k:"cold",e:"❄",t:"Snowing: warm coat and sturdy boots"});
+ else if(rainNow)out.push({k:"rain",e:"☔",t:windy?"Raining and windy: wear a waterproof coat":"Raining now: take an umbrella"});
+ else if(soon)out.push({k:"rain",e:"☔",t:"Rain expected around "+soon.h+" ("+soon.pp+"%): "+(windy?"waterproof coat":"take an umbrella")});
+ var cl=f<=0?["cold","🧥","Heavy coat, hat and gloves"]:f<5?["cold","🧥","Winter coat, hat and gloves"]:f<10?["cool","🧥","Warm coat"]:f<15?["mild","🧥","Jacket or jumper"]:f<20?["mild","🧥","Light jacket"]:f<25?["warm","👕","Light clothes"]:f<30?["warm","👕","Light clothes, drink water"]:["hot","👕","Very hot: shade, water, light clothes"];
+ out.push({k:cl[0],e:cl[1],t:cl[2]+" · feels like "+fl+"°"});
+ if(t<=2)out.push({k:"ice",e:"🧊",t:"Frost or ice possible: take care outside"});
+ if(w>=63)out.push({k:"wind",e:"💨",t:"Very windy: take care outdoors"});
+ else if(windy&&!rainNow&&!soon)out.push({k:"wind",e:"💨",t:"Windy today"});
+ if(uv>=3&&now<at(now,day(now)[4].b))out.push({k:"uv",e:"🧴",t:"Sun protection needed (UV "+Math.round(uv)+")"});
+ return out;
+}
 function wx(){
  try{
-  fetch("https://api.open-meteo.com/v1/forecast?latitude=52.04&longitude=-0.76&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min&timezone=Europe%2FLondon")
+  fetch("https://api.open-meteo.com/v1/forecast?latitude=52.04&longitude=-0.76&current=temperature_2m,apparent_temperature,weather_code,precipitation,wind_speed_10m&hourly=precipitation_probability,precipitation&daily=temperature_2m_max,temperature_2m_min,uv_index_max&forecast_days=2&timezone=Europe%2FLondon")
   .then(function(r){return r.json()}).then(function(j){
-   var w=$("wx");w.textContent="";w.className="";
-   w.appendChild(mk("div",Math.round(j.current.temperature_2m)+"°C","" )).style.fontSize="44px";
+   var now=new Date(),w=$("wx"),hrs=[],i;
+   for(i=0;i<j.hourly.time.length&&hrs.length<3;i++){var d=new Date(j.hourly.time[i]);if(d>now)hrs.push({h:("0"+d.getHours()).slice(-2)+":00",pp:j.hourly.precipitation_probability[i],pr:j.hourly.precipitation[i]})}
+   var adv=advice(j.current,hrs,j.daily.uv_index_max[0],now);
+   w.textContent="";w.className="";
+   w.appendChild(mk("div",Math.round(j.current.temperature_2m)+"°C")).style.fontSize="44px";
    w.appendChild(mk("div",(WC[j.current.weather_code]||"")+" · High "+Math.round(j.daily.temperature_2m_max[0])+"° Low "+Math.round(j.daily.temperature_2m_min[0])+"°","e"));
+   var wh=mk("div","","");wh.id="wh";
+   adv.forEach(function(a){var c=mk("div","","hc "+a.k);c.appendChild(mk("span",a.e));c.appendChild(mk("div",a.t));wh.appendChild(c)});
+   w.appendChild(wh);
+   w.parentNode.className="c"+(adv.some(function(a){return a.k==="rain"||a.k==="storm"})?" wr":"");
   }).catch(wf);
  }catch(x){wf()}
 }
 function wf(){$("wx").textContent="Weather unavailable right now. Check the internet connection."}
-loadJ();setInterval(loadJ,3600000);tick();setInterval(tick,1000);wx();setInterval(wx,1800000);
+loadJ();setInterval(loadJ,3600000);tick();setInterval(tick,1000);wx();setInterval(wx,900000);
 </script></body></html>
