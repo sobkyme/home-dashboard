@@ -6,9 +6,9 @@
 <!-- Prayer calculation: adhan-js (MIT licence), https://github.com/batoulapps/adhan-js -->
 <title>Home dashboard</title>
 <style>
-:root{--bg:#0e1218;--card:#18202b;--line:#263041;--tx:#eef2f7;--mu:#8f9bad;--ac:#2fb98f;--ac2:#0f6e56;--ac3:#bff0df;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
-html{height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
-body{margin:0;min-height:100%;background:var(--bg);color:var(--tx);font-family:-apple-system,"Helvetica Neue",Arial,sans-serif}
+:root{--bg:#0e1218;--card:rgba(10,14,22,.58);--line:rgba(255,255,255,.12);--tx:#eef2f7;--mu:#8f9bad;--ac:#2fb98f;--ac2:#0f6e56;--ac3:#bff0df;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+html{background:#0b0f16;height:100%;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;min-height:100%;background:linear-gradient(160deg,#0b0f16,#131c2b);color:var(--tx);font-family:-apple-system,"Helvetica Neue",Arial,sans-serif}
 .w{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:16px;padding:20px;max-width:1200px;margin:0 auto;transition:opacity .5s}
 body.dim .w{opacity:.45}
 .col{display:flex;flex-direction:column;gap:16px;min-width:0}
@@ -46,10 +46,25 @@ select,input{background:#0e1218;color:var(--tx);border:1px solid var(--line);bor
 #ed.o{display:block}
 .f{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 12px;align-items:center}
 .note{font-size:13px;color:var(--mu);margin:6px 0 0}
+body.th-dawn{background:linear-gradient(160deg,#1c2347,#4a3860 55%,#85505f)}
+body.th-day{background:linear-gradient(160deg,#103550,#1d6586)}
+body.th-gold{background:linear-gradient(160deg,#35260f,#7a5320)}
+body.th-dusk{background:linear-gradient(160deg,#1d1840,#512a58)}
+body.th-bday{background:linear-gradient(150deg,#4a1d5a,#a63d6e 60%,#d9833f)}
+body.th-eid{background:linear-gradient(150deg,#06352b,#0f6e56 60%,#8a6a16)}
+.sp{grid-column:1/-1;text-align:center;font-size:clamp(26px,5vw,46px);font-weight:600;padding:18px 16px;border-radius:18px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3)}
+.sp small{display:block;font-size:clamp(16px,2.4vw,22px);font-weight:400;margin-top:4px;opacity:.9}
+.ev.ek{background:#0f6e56;border-left-color:#f2c45a}
+#cf{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;overflow:hidden;z-index:5}
+#cf i{position:absolute;top:-30px;font-style:normal;animation:fall linear infinite}
+@keyframes fall{to{transform:translateY(115vh) rotate(540deg)}}
+@media (prefers-reduced-motion:reduce){#cf{display:none}}
 @media (max-width:1000px){.row3{grid-template-columns:1fr 1fr}}
 @media (max-width:760px){.w,.row2,.row3{grid-template-columns:1fr}}
 </style></head><body>
+<div id="cf"></div>
 <div class="w">
+<div id="sp" class="sp" style="display:none"></div>
 <div class="col">
  <div class="c" style="position:relative"><button id="eb2" style="position:absolute;top:12px;right:12px">Edit</button><div id="clk">--:--</div><div id="dt"></div><div id="hj"></div></div>
  <div class="c"><p class="l">Weather, Milton Keynes</p><div id="wx" class="e">Loading…</div></div>
@@ -62,11 +77,12 @@ select,input{background:#0e1218;color:var(--tx);border:1px solid var(--line);bor
 <div class="c" id="ed">
  <p class="l">Add an event, repeating session or birthday</p>
  <div class="f"><input id="en" placeholder="Tutor session" size="16">
- <select id="er"><option value="once">One time</option><option value="weekly">Every week</option><option value="daily">Every day</option><option value="monthly">Every month</option><option value="bday">Birthday (yearly)</option></select>
+ <select id="er"><option value="once">One time</option><option value="weekly">Every week</option><option value="daily">Every day</option><option value="monthly">Every month</option><option value="bday">Birthday (yearly)</option><option value="eid">Eid / special day (one time)</option></select>
  <select id="ew"><option value="0">Sunday</option><option value="1">Monday</option><option value="2">Tuesday</option><option value="3">Wednesday</option><option value="4">Thursday</option><option value="5">Friday</option><option value="6">Saturday</option></select>
  <input id="ed2" type="date"><input id="et" type="time">
  <label class="e"><input id="ep" type="checkbox"> Private (shows as “Private appointment”)</label><button id="ea">Add</button></div>
  <p class="note" id="ehint" style="color:#f09595"></p>
+ <div class="f"><button id="ee">Add this year’s Eid dates</button></div>
  <div id="el"></div>
  <p class="l" style="margin-top:14px">Add shopping items</p>
  <div class="f"><input id="sn" placeholder="Milk" size="18"><button id="sa">Add item</button><button id="sc">Clear ticked</button></div>
@@ -148,13 +164,13 @@ function lbl(e,d){
 }
 function nb(e,now){var t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),b=pd(e.d),t=new Date(t0.getFullYear(),b.getMonth(),b.getDate());if(t<t0)t=new Date(t0.getFullYear()+1,b.getMonth(),b.getDate());return {n:Math.round((t-t0)/86400000),d:t}}
 function lab(n){return n===0?"Today":n===1?"Tomorrow":"in "+n+" days"}
-function desc(e){var w=e.r==="weekly"?"Every "+DN[e.w]:e.r==="daily"?"Every day":e.r==="monthly"?"Monthly from "+e.d:e.b?"Birthday "+e.d:e.r==="yearly"?"Yearly "+e.d:e.d;return e.n+" · "+w+(e.t?" · "+e.t:"")+(e.p?" · private":"")}
+function desc(e){var w=e.r==="weekly"?"Every "+DN[e.w]:e.r==="daily"?"Every day":e.r==="monthly"?"Monthly from "+e.d:e.b?"Birthday "+e.d:e.k?"Special day "+e.d:e.r==="yearly"?"Yearly "+e.d:e.d;return e.n+" · "+w+(e.t?" · "+e.t:"")+(e.p?" · private":"")}
 function renderL(){
  var now=new Date(),sh=$("sh"),el=$("el"),sl=$("sl"),tdv=$("tdv"),wkv=$("wkv"),bdv=$("ev");
  [sh,el,sl,tdv,wkv,bdv].forEach(function(x){x.textContent=""});
  var today=evOn(now);
  if(!today.length)tdv.appendChild(mk("div","Nothing scheduled today.","e"));
- today.forEach(function(e){var r=mk("div","","ev"+(e.b?" bd":""));r.appendChild(mk("b",e.t||"All day"));r.appendChild(mk("span",lbl(e,now)));tdv.appendChild(r)});
+ today.forEach(function(e){var r=mk("div","","ev"+(e.b?" bd":(e.k?" ek":"")));r.appendChild(mk("b",e.t||"All day"));r.appendChild(mk("span",lbl(e,now)));tdv.appendChild(r)});
  var any=false;
  for(var k=1;k<=6;k++){
   var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+k),l=evOn(d);if(!l.length)continue;any=true;
@@ -169,6 +185,7 @@ function renderL(){
  S.s.slice(0,7).forEach(function(s,k){var r=mk("div",s.t,"i"+(s.x?" d":""));r.onclick=function(){s.x=!s.x;save();renderL()};sh.appendChild(r)});
  S.e.forEach(function(e,k){var r=mk("div","","i");r.appendChild(mk("span",desc(e)));var b=mk("button","Remove");b.onclick=function(){S.e.splice(k,1);save();renderL()};r.appendChild(b);el.appendChild(r)});
  S.s.forEach(function(s,k){var r=mk("div","","i");r.appendChild(mk("span",s.t));var b=mk("button","Remove");b.onclick=function(){S.s.splice(k,1);save();renderL()};r.appendChild(b);sl.appendChild(r)});
+ theme(now);
 }
 function te(){var p=$("ed");p.classList.toggle("o");if(p.classList.contains("o")&&p.scrollIntoView){try{p.scrollIntoView({behavior:"smooth",block:"start"})}catch(x){p.scrollIntoView()}}}
 $("eh").value=String(+S.h||0);$("eh").onchange=function(){S.h=+$("eh").value;save();last="";tick()};
@@ -176,22 +193,74 @@ $("eb").onclick=te;$("eb2").onclick=te;
 function fv(){var r=$("er").value;$("ew").style.display=r==="weekly"?"":"none";$("ed2").style.display=(r==="weekly"||r==="daily")?"none":"";$("ed2").title=r==="bday"?"Birth date":"Date"}
 $("er").onchange=fv;$("ew").value=String(new Date().getDay());fv();
 $("ea").onclick=function(){
- var n=$("en").value.trim(),r=$("er").value,d=$("ed2").value,h=$("ehint");
+ var n=$("en").value.trim(),r=$("er").value,d=$("ed2").value,h=$("ehint");h.style.color="#f09595";
  if(!n){h.textContent="Enter a name.";return}
- if((r==="once"||r==="monthly"||r==="bday")&&!d){h.textContent=r==="bday"?"Choose the birth date.":"Choose a date.";return}
- var e={n:n,r:r==="bday"?"yearly":r,t:$("et").value,p:$("ep").checked};
+ if((r==="once"||r==="monthly"||r==="bday"||r==="eid")&&!d){h.textContent=r==="bday"?"Choose the birth date.":"Choose a date.";return}
+ var e={n:n,r:r==="bday"?"yearly":(r==="eid"?"once":r),t:$("et").value,p:$("ep").checked};
  if(r==="bday")e.b=1;
+ if(r==="eid")e.k=1;
  if(r==="weekly")e.w=+$("ew").value;
  if(d&&r!=="weekly"&&r!=="daily")e.d=d;
  S.e.push(e);$("en").value="";$("ed2").value="";$("et").value="";$("ep").checked=false;h.textContent="";save();renderL();
 };
 $("sa").onclick=function(){var t=$("sn").value.trim();if(!t)return;S.s.push({t:t,x:false});$("sn").value="";save();renderL()};
 $("sc").onclick=function(){S.s=S.s.filter(function(s){return !s.x});save();renderL()};
+var spk="";
+function conf(kind){
+ var c=$("cf");c.textContent="";if(!kind)return;
+ var cols=["#f2c45a","#ff7aa8","#7ad7f0","#9be37a","#ffffff"];
+ for(var i=0;i<36;i++){var e=document.createElement("i"),st=e.style;
+  st.left=(Math.random()*100)+"%";st.animationDuration=(7+Math.random()*8)+"s";st.animationDelay=(-Math.random()*12)+"s";
+  if(kind==="eid"){e.textContent=i%3?"✦":"☾";st.color="#f2c45a";st.fontSize=(14+Math.random()*18)+"px"}
+  else{st.width="9px";st.height="14px";st.background=cols[i%5]}
+  c.appendChild(e)}
+}
+function eidDates(){
+ var f=new Intl.DateTimeFormat("en-u-ca-islamic-umalqura",{day:"numeric",month:"numeric",year:"numeric"}),out=[],now=new Date(),k;
+ for(k=0;k<400;k++){
+  var d=new Date(now.getFullYear(),now.getMonth(),now.getDate()+k,12),m=0,dd=0;
+  f.formatToParts(d).forEach(function(x){if(x.type==="month")m=+x.value;if(x.type==="day")dd=+x.value});
+  if(m===10&&dd===1)out.push({n:"Eid al-Fitr",d:d});
+  if(m===12&&dd===10)out.push({n:"Eid al-Adha",d:d});
+ }
+ return out;
+}
+$("ee").onclick=function(){
+ var n=0,h=$("ehint");
+ eidDates().forEach(function(x){var ds=key(x.d);if(!S.e.some(function(e){return e.k&&e.d===ds})){S.e.push({n:x.n,r:"once",d:ds,t:"",p:false,k:1});n++}});
+ h.style.color="#9fe1cb";h.textContent=n?"Added "+n+" Eid dates. UK moon sighting can differ by a day, so check them nearer the time.":"Eid dates are already added.";
+ save();renderL();
+};
+function theme(now){
+ var t=day(now),T=function(i){return at(now,t[i].b)},c="th-night";
+ if(now>=T(0)&&now<T(1))c="th-dawn";else if(now>=T(1)&&now<T(3))c="th-day";else if(now>=T(3)&&now<T(4))c="th-gold";else if(now>=T(4)&&now<T(5))c="th-dusk";
+ var ev=evOn(now),bd=ev.filter(function(e){return e.b}),ek=ev.filter(function(e){return e.k});
+ if(ek.length)c="th-eid";else if(bd.length)c="th-bday";
+ var h=now.getHours(),special=bd.length||ek.length;
+ document.body.className=c+((h>=23||h<5)&&!special?" dim":"");
+ var sp=$("sp"),parts=[],sub=[];
+ if(bd.length){
+  var nm=bd.filter(function(e){return !e.p}).map(function(e){return e.n.replace(/[’']?s?\s*birthday/i,"").trim()}).filter(Boolean);
+  parts.push("Happy birthday"+(nm.length?", "+nm.join(" and "):"")+"!");
+  bd.forEach(function(e){if(!e.p){var a=now.getFullYear()-pd(e.d).getFullYear();if(a>0&&a<120)sub.push(e.n.replace(/[’']?s?\s*birthday/i,"").trim()+" turns "+a)}});
+ }
+ if(ek.length){
+  var en=ek.filter(function(e){return !e.p}).map(function(e){return e.n});
+  parts.push(en.some(function(x){return /eid/i.test(x)})||!en.length?"Eid Mubarak!":en.join(" · "));
+  if(en.length&&/eid/i.test(en.join(" ")))sub.push(en.join(" · "));
+ }
+ var key2=c+"|"+parts.join("|")+"|"+sub.join("|");
+ if(key2!==spk){
+  spk=key2;sp.textContent="";
+  if(parts.length){sp.style.display="";sp.appendChild(document.createTextNode(parts.join("   ·   ")));if(sub.length)sp.appendChild(mk("small",sub.join("  ·  ")));conf(ek.length?"eid":"bday")}
+  else{sp.style.display="none";conf("")}
+ }
+}
 function tick(){
  var now=new Date(),k=now.getFullYear()+"-"+now.getMonth()+"-"+now.getDate()+"-"+now.getHours()+"-"+now.getMinutes();
  $("clk").textContent=("0"+now.getHours()).slice(-2)+":"+("0"+now.getMinutes()).slice(-2);
  $("dt").textContent=now.toLocaleDateString("en-GB",{weekday:"long",day:"numeric",month:"long",year:"numeric"});
- if(k!==last){$("hj").textContent=hj(now);if(now.getHours()===0&&now.getMinutes()===0)loadJ();last=k;renderP(now);cd(now);renderL();var h=now.getHours();document.body.className=(h>=23||h<5)?"dim":""}
+ if(k!==last){$("hj").textContent=hj(now);if(now.getHours()===0&&now.getMinutes()===0)loadJ();last=k;renderP(now);cd(now);renderL();theme(now)}
 }
 var WC={0:"Clear",1:"Mostly clear",2:"Partly cloudy",3:"Cloudy",45:"Fog",48:"Fog",51:"Drizzle",53:"Drizzle",55:"Drizzle",61:"Light rain",63:"Rain",65:"Heavy rain",71:"Snow",73:"Snow",75:"Heavy snow",80:"Showers",81:"Showers",82:"Heavy showers",95:"Thunderstorm"};
 function wx(){
