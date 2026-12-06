@@ -54,6 +54,10 @@ body.th-bday{background:linear-gradient(150deg,#4a1d5a,#a63d6e 60%,#d9833f)}
 body.th-eid{background:linear-gradient(150deg,#06352b,#0f6e56 60%,#8a6a16)}
 .sp{grid-column:1/-1;text-align:center;font-size:clamp(26px,5vw,46px);font-weight:600;padding:18px 16px;border-radius:18px;background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3)}
 .sp small{display:block;font-size:clamp(16px,2.4vw,22px);font-weight:400;margin-top:4px;opacity:.9}
+.an{grid-column:1/-1;display:flex;flex-direction:column;gap:8px}
+.am{display:flex;justify-content:space-between;gap:14px;align-items:center;font-size:clamp(20px,3vw,28px);font-weight:500;padding:14px 18px;border-radius:14px;background:rgba(122,215,240,.16);border-left:8px solid #7ad7f0;color:#fff}
+.am.im{background:rgba(242,196,90,.24);border-left-color:#f2c45a}
+.am small{font-size:13px;font-weight:400;color:#cfd8e6;white-space:nowrap}
 .ev.ek{background:#0f6e56;border-left-color:#f2c45a}
 #cf{position:fixed;top:0;left:0;right:0;bottom:0;pointer-events:none;overflow:hidden;z-index:5}
 #cf i{position:absolute;top:-30px;font-style:normal;animation:fall linear infinite}
@@ -65,6 +69,7 @@ body.th-eid{background:linear-gradient(150deg,#06352b,#0f6e56 60%,#8a6a16)}
 <div id="cf"></div>
 <div class="w">
 <div id="sp" class="sp" style="display:none"></div>
+<div id="an" class="an" style="display:none"></div>
 <div class="col">
  <div class="c" style="position:relative"><button id="eb2" style="position:absolute;top:12px;right:12px">Edit</button><div id="clk">--:--</div><div id="dt"></div><div id="hj"></div></div>
  <div class="c"><p class="l">Weather, Milton Keynes</p><div id="wx" class="e">Loading…</div></div>
@@ -84,6 +89,14 @@ body.th-eid{background:linear-gradient(150deg,#06352b,#0f6e56 60%,#8a6a16)}
  <p class="note" id="ehint" style="color:#f09595"></p>
  <div class="f"><button id="ee">Add this year’s Eid dates</button></div>
  <div id="el"></div>
+ <p class="l" style="margin-top:14px">Add an announcement (shows at the top of the screen)</p>
+ <div class="f"><input id="ant" placeholder="Amazon delivery today" size="24">
+ <select id="anm"><option value="today">Today only</option><option value="until">Until a date</option><option value="open">Until I remove it</option></select>
+ <input id="and" type="date" style="display:none">
+ <label class="e"><input id="ani" type="checkbox"> Important</label><button id="ana">Add</button></div>
+ <div class="f" id="anc"></div>
+ <div id="anl"></div>
+ <p class="note" id="anh" style="color:#f09595">Tap an announcement on the main screen to dismiss it. Keep door codes and private details out of announcements.</p>
  <p class="l" style="margin-top:14px">Add shopping items</p>
  <div class="f"><input id="sn" placeholder="Milk" size="18"><button id="sa">Add item</button><button id="sc">Clear ticked</button></div>
  <div id="sl"></div>
@@ -137,6 +150,7 @@ function cd(now){
 var S={e:[],s:[]};
 try{var raw=localStorage.getItem("hd1");if(raw){var o=JSON.parse(raw);if(o&&o.e&&o.s)S=o}}catch(x){}
 S.e.forEach(function(e){if(!e.r)e.r=e.y?"yearly":"once"});
+if(!S.a)S.a=[];
 function save(){try{localStorage.setItem("hd1",JSON.stringify(S))}catch(x){}}
 var HF=new Intl.DateTimeFormat("en-GB-u-ca-islamic-umalqura",{day:"numeric",month:"long",year:"numeric"});
 function hj(now){
@@ -165,6 +179,34 @@ function lbl(e,d){
 function nb(e,now){var t0=new Date(now.getFullYear(),now.getMonth(),now.getDate()),b=pd(e.d),t=new Date(t0.getFullYear(),b.getMonth(),b.getDate());if(t<t0)t=new Date(t0.getFullYear()+1,b.getMonth(),b.getDate());return {n:Math.round((t-t0)/86400000),d:t}}
 function lab(n){return n===0?"Today":n===1?"Tomorrow":"in "+n+" days"}
 function desc(e){var w=e.r==="weekly"?"Every "+DN[e.w]:e.r==="daily"?"Every day":e.r==="monthly"?"Monthly from "+e.d:e.b?"Birthday "+e.d:e.k?"Special day "+e.d:e.r==="yearly"?"Yearly "+e.d:e.d;return e.n+" · "+w+(e.t?" · "+e.t:"")+(e.p?" · private":"")}
+function act(now){var k=key(now);return S.a.filter(function(a){return !a.x&&(!a.d||a.d>=k)}).sort(function(a,b){return (b.i?1:0)-(a.i?1:0)})}
+function sd(q){return pd(q).toLocaleDateString("en-GB",{day:"numeric",month:"short"})}
+function renderA(now){
+ var k=key(now),n0=S.a.length;
+ S.a=S.a.filter(function(a){return !a.d||a.d>=k});
+ if(S.a.length!==n0)save();
+ var box=$("an"),lst=$("anl"),l=act(now);
+ box.textContent="";lst.textContent="";
+ l.forEach(function(a){
+  var r=mk("div","","am"+(a.i?" im":""));r.appendChild(mk("span",a.t));
+  r.appendChild(mk("small",a.m==="today"?"Today":a.m==="until"?"Until "+sd(a.d):""));
+  r.onclick=function(){a.x=true;save();renderL()};box.appendChild(r)});
+ box.style.display=l.length?"":"none";
+ S.a.forEach(function(a,j){var r=mk("div","","i"+(a.x?" d":""));r.appendChild(mk("span",a.t+" · "+(a.m==="today"?"today":a.m==="until"?"until "+sd(a.d):"until removed")+(a.i?" · important":"")));var b=mk("button","Remove");b.onclick=function(){S.a.splice(j,1);save();renderL()};r.appendChild(b);lst.appendChild(r)});
+}
+['Amazon delivery today','Parcel expected today','Guests arriving today','Bins out tonight'].forEach(function(t){var b=mk("button",t);b.onclick=function(){$("ant").value=t};$("anc").appendChild(b)});
+$("anm").onchange=function(){$("and").style.display=$("anm").value==="until"?"":"none"};
+$("ana").onclick=function(){
+ var t=$("ant").value.trim(),m=$("anm").value,d=$("and").value,h=$("anh");
+ h.style.color="#f09595";
+ if(!t){h.textContent="Enter the announcement text.";return}
+ if(m==="until"&&!d){h.textContent="Choose the last day to show it.";return}
+ var a={t:t,m:m,i:$("ani").checked,x:false};
+ if(m==="today")a.d=key(new Date());if(m==="until")a.d=d;
+ S.a.push(a);$("ant").value="";$("ani").checked=false;$("and").value="";
+ h.textContent="Added. Tap an announcement on the main screen to dismiss it. Keep door codes and private details out of announcements.";h.style.color="";
+ save();renderL();
+};
 function renderL(){
  var now=new Date(),sh=$("sh"),el=$("el"),sl=$("sl"),tdv=$("tdv"),wkv=$("wkv"),bdv=$("ev");
  [sh,el,sl,tdv,wkv,bdv].forEach(function(x){x.textContent=""});
@@ -185,6 +227,7 @@ function renderL(){
  S.s.slice(0,7).forEach(function(s,k){var r=mk("div",s.t,"i"+(s.x?" d":""));r.onclick=function(){s.x=!s.x;save();renderL()};sh.appendChild(r)});
  S.e.forEach(function(e,k){var r=mk("div","","i");r.appendChild(mk("span",desc(e)));var b=mk("button","Remove");b.onclick=function(){S.e.splice(k,1);save();renderL()};r.appendChild(b);el.appendChild(r)});
  S.s.forEach(function(s,k){var r=mk("div","","i");r.appendChild(mk("span",s.t));var b=mk("button","Remove");b.onclick=function(){S.s.splice(k,1);save();renderL()};r.appendChild(b);sl.appendChild(r)});
+ renderA(now);
  theme(now);
 }
 function te(){var p=$("ed");p.classList.toggle("o");if(p.classList.contains("o")&&p.scrollIntoView){try{p.scrollIntoView({behavior:"smooth",block:"start"})}catch(x){p.scrollIntoView()}}}
